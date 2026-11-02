@@ -4,7 +4,7 @@ export const PROFILE_DATA = {
   name: 'Junias',
   sysId: 'JUNIAS_SEC',
   idNum: '0x4A756E',
-  headline: 'Systèmes, Réseaux & Cybersécurité',
+  headline: 'Cybersécurité • Cloud & Infra • IA',
   heroTagline: 'Sécuriser le Présent, Anticiper les Menaces.',
   bio: "Étudiant en Master of Science Cybersécurité à Epitech, avec deux ans de terrain entre l'administration d'infrastructures multi-sites, le support IT et un centre opérationnel de sécurité. Convaincu qu'un système bien protégé est d'abord un système bien connu, et que la sécurité tient autant aux utilisateurs qu'aux outils.",
   operationalProfile: "Fort de deux ans d'expérience en administration systèmes et réseaux, j'ai géré des infrastructures allant d'un réseau de 26 sites à la mise en place d'une plateforme SOC. Mon approche allie rigueur technique et pédagogie : sécuriser les systèmes, superviser les alertes, et accompagner les utilisateurs dans les bonnes pratiques. Je cherche une alternance pour approfondir mes compétences en cybersécurité au sein d'une équipe opérationnelle.",

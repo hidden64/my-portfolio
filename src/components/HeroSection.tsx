@@ -73,7 +73,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         out = (
           <div className="text-xs space-y-1 text-[#dce5dc] font-mono">
             <div className="text-[#61f9b1] font-semibold">&gt; Utilisateur: {PROFILE_DATA.name} (SYS_ID: {PROFILE_DATA.sysId})</div>
-            <div>Role: Admin Systèmes & Réseaux | Cybersécurité</div>
+            <div>Role: Cybersécurité • Cloud • IA </div>
             <div>Status: <span className="text-[#61f9b1] font-bold">{profile.status}</span></div>
             <div>Formation: {profile.formation}</div>
           </div>
