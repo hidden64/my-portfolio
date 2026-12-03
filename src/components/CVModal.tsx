@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { PROFILE_DATA, PROJECTS_DATA, SKILLS_CATEGORIES, LABS_DATA } from '../data/portfolioData';
-import { X, Printer, Download, Copy, Check, FileText, CheckCircle2, Shield } from 'lucide-react';
+import { PROFILE_DATA, PROJECTS_DATA } from '../data/portfolioData';
+import { X, Printer, Copy, Check, FileText } from 'lucide-react';
 import { getLocalizedProfile, getLocalizedProjects, useLanguage } from '../i18n';
 
 interface CVModalProps {
@@ -16,19 +16,17 @@ export const CVModal: React.FC<CVModalProps> = ({ isOpen, onClose }) => {
 
   if (!isOpen) return null;
 
-  const handlePrint = () => {
-    window.print();
-  };
+  const handlePrint = () => window.print();
 
   const handleCopyText = () => {
     const textCV = `
 JUNIAS KOUTI - SYSTÈMES, RÉSEAUX & CYBERSÉCURITÉ
 Statut: ${PROFILE_DATA.status}
 Email: ${PROFILE_DATA.email} | Localisation: ${PROFILE_DATA.location}
-Spécialisation: ${PROFILE_DATA.specialisation}
 
 FORMATION:
 • ${PROFILE_DATA.formation}
+Spécialisation : ${PROFILE_DATA.specialisation}
 
 PLATEFORMES & CTF:
 ${PROFILE_DATA.certifications.map(c => `• ${c.name} (${c.status})`).join('\n')}
@@ -42,136 +40,97 @@ COMPÉTENCES CLÉS:
 PROJETS MAJEURS:
 ${PROJECTS_DATA.map(p => `• [${p.date}] ${p.title}\n  ${p.summary}`).join('\n')}
     `.trim();
-
     navigator.clipboard.writeText(textCV);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="bg-[#09100b] border border-[#3c4a41] rounded w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-        {/* Header Toolbar */}
-        <div className="flex items-center justify-between px-5 py-3 border-b border-[#3c4a41] bg-[#161d18]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" onClick={onClose}>
+      <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" />
+      <div className="relative bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden" onClick={(e) => e.stopPropagation()}>
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#e2e8f0]">
           <div className="flex items-center gap-2">
-            <FileText className="w-4 h-4 text-[#61f9b1]" />
-            <span className="font-mono text-xs font-bold text-[#dce5dc]">
-              CURRICULUM VITAE // JUNIAS_SEC_CV.PDF
-            </span>
+            <FileText className="w-4 h-4 text-[#0d9488]" />
+            <span className="font-medium text-sm text-[#0f172a]">Curriculum Vitae</span>
           </div>
-
           <div className="flex items-center gap-2">
-            <button
-              onClick={handleCopyText}
-              className="font-mono text-xs px-2.5 py-1 bg-[#1a211c] border border-[#3c4a41] rounded text-[#dce5dc] hover:text-[#61f9b1] flex items-center gap-1 cursor-pointer transition-colors"
-            >
-              {copied ? <Check className="w-3.5 h-3.5 text-[#61f9b1]" /> : <Copy className="w-3.5 h-3.5" />}
+            <button onClick={handleCopyText} className="text-xs px-3 py-1.5 border border-[#e2e8f0] rounded-lg text-[#475569] hover:bg-[#f8fafc] flex items-center gap-1.5 cursor-pointer transition-colors">
+              {copied ? <Check className="w-3.5 h-3.5 text-[#0d9488]" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copied ? t.modal.copiedText : t.modal.copyText}</span>
             </button>
-
-            <button
-              onClick={handlePrint}
-              className="font-mono text-xs px-3 py-1 bg-[#61f9b1] text-[#003822] font-bold rounded hover:bg-[#65fdb5] flex items-center gap-1.5 cursor-pointer transition-colors"
-            >
+            <button onClick={handlePrint} className="text-xs px-3 py-1.5 bg-[#0f172a] text-white rounded-lg hover:bg-[#1e293b] flex items-center gap-1.5 cursor-pointer transition-colors">
               <Printer className="w-3.5 h-3.5" />
               <span>{t.modal.print}</span>
             </button>
-
-            <button
-              onClick={onClose}
-              className="p-1 text-[#859489] hover:text-[#ff5555] rounded transition-colors cursor-pointer"
-            >
+            <button onClick={onClose} className="p-1.5 text-[#94a3b8] hover:text-[#0f172a] rounded-lg transition-colors">
               <X className="w-5 h-5" />
             </button>
           </div>
         </div>
 
-        {/* Formatted CV Document Canvas */}
-        <div className="flex-1 overflow-y-auto p-6 md:p-8 space-y-6 bg-[#0e1510] text-[#dce5dc]">
-          {/* Header */}
-          <div className="border-b border-[#3c4a41] pb-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="flex-1 overflow-y-auto p-6 md:p-8 space-y-6">
+          <div className="border-b border-[#e2e8f0] pb-5 flex flex-col md:flex-row md:items-start justify-between gap-4">
             <div>
-              <h1 className="font-headline text-3xl font-bold text-[#61f9b1]">Junias</h1>
-              <div className="font-mono text-sm text-[#5de6ff] font-semibold mt-1">
-                Admin Systèmes &amp; Réseaux | Cybersécurité (Alternance)
-              </div>
-              <div className="font-body text-xs text-[#bbcabe] mt-2 max-w-lg leading-relaxed">
-                {PROFILE_DATA.bio}
-              </div>
+              <h1 className="font-headline text-3xl font-bold text-[#0f172a]">Junias Kouti</h1>
+              <div className="text-sm text-[#0d9488] font-medium mt-1">Admin Systèmes & Réseaux | Cybersécurité (Alternance)</div>
+              <p className="text-sm text-[#64748b] mt-2 max-w-lg leading-relaxed">{PROFILE_DATA.bio}</p>
             </div>
-
-            <div className="font-mono text-xs text-[#859489] space-y-1 bg-[#161d18] border border-[#3c4a41] p-3 rounded shrink-0">
-              <div><span className="text-[#61f9b1]">Email:</span> {PROFILE_DATA.email}</div>
-              <div><span className="text-[#61f9b1]">{t.modal.location}:</span> {profile.location}</div>
-              <div><span className="text-[#61f9b1]">Habilitation:</span> {PROFILE_DATA.clearance}</div>
-              <div className="text-[#61f9b1] font-bold">● {PROFILE_DATA.status}</div>
+            <div className="text-sm text-[#64748b] space-y-1 bg-[#f8fafc] border border-[#e2e8f0] p-3 rounded-lg shrink-0">
+              <div><span className="font-medium text-[#0f172a]">Email:</span> {PROFILE_DATA.email}</div>
+              <div><span className="font-medium text-[#0f172a]">{t.modal.location}:</span> {profile.location}</div>
+              <div className="text-[#0d9488] font-semibold flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-[#0d9488]" />
+                {PROFILE_DATA.status}
+              </div>
             </div>
           </div>
 
-          {/* Formations & Certifications */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-3">
-              <h2 className="font-mono text-xs font-bold text-[#61f9b1] border-b border-[#3c4a41]/50 pb-1 uppercase tracking-wider">
-                01. {t.modal.formation}
-              </h2>
-              <div className="bg-[#161d18] border border-[#3c4a41] p-3 rounded space-y-1">
-                <div className="font-mono text-xs font-bold text-[#dce5dc]">{PROFILE_DATA.formation}</div>
-                <div className="font-body text-xs text-[#5de6ff]">Spécialisation : {PROFILE_DATA.specialisation}</div>
-                <div className="font-body text-xs text-[#859489]">Administration systèmes et réseaux, cybersécurité et gouvernance.</div>
+              <h2 className="text-xs font-semibold text-[#0d9488] uppercase tracking-wider">Formation</h2>
+              <div className="bg-[#f8fafc] border border-[#e2e8f0] p-3 rounded-lg space-y-1">
+                <div className="text-sm font-medium text-[#0f172a]">{PROFILE_DATA.formation}</div>
+                <div className="text-sm text-[#6366f1]">{PROFILE_DATA.specialisation}</div>
               </div>
             </div>
-
             <div className="space-y-3">
-              <h2 className="font-mono text-xs font-bold text-[#61f9b1] border-b border-[#3c4a41]/50 pb-1 uppercase tracking-wider">
-                02. {t.modal.certifications}
-              </h2>
+              <h2 className="text-xs font-semibold text-[#0d9488] uppercase tracking-wider">{t.modal.certifications}</h2>
               <div className="space-y-2">
                 {PROFILE_DATA.certifications.map((cert, idx) => (
-                  <div key={idx} className="bg-[#161d18] border border-[#3c4a41] p-2.5 rounded flex items-center justify-between">
-                    <span className="font-mono text-xs text-[#dce5dc]">{cert.name}</span>
-                    <span className="font-mono text-[10px] text-[#61f9b1] bg-[#09100b] px-2 py-0.5 rounded border border-[#3c4a41]">
-                      {cert.status}
-                    </span>
+                  <div key={idx} className="bg-[#f8fafc] border border-[#e2e8f0] p-2.5 rounded-lg flex items-center justify-between">
+                    <span className="text-sm text-[#0f172a]">{cert.name}</span>
+                    <span className="text-xs text-[#0d9488] font-medium">{cert.status}</span>
                   </div>
                 ))}
               </div>
             </div>
           </div>
 
-          {/* Core Technical Matrix */}
           <div className="space-y-3">
-            <h2 className="font-mono text-xs font-bold text-[#61f9b1] border-b border-[#3c4a41]/50 pb-1 uppercase tracking-wider">
-                03. {t.modal.skills}
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs">
-              <div className="bg-[#161d18] border border-[#3c4a41] p-3 rounded space-y-1.5">
-                <div className="text-[#5de6ff] font-bold">Systèmes &amp; Réseau</div>
-                <div className="text-[#bbcabe] text-[11px] leading-relaxed">
-                  Windows Server, Linux, Active Directory, VMware, GLPI, VLAN, VPN IKEv2/IPsec, pfSense, Fortigate, Wireshark.
-                </div>
+            <h2 className="text-xs font-semibold text-[#0d9488] uppercase tracking-wider">{t.modal.skills}</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="bg-[#f8fafc] border border-[#e2e8f0] p-3 rounded-lg">
+                <div className="text-sm font-medium text-[#0f172a] mb-1">Systèmes & Réseau</div>
+                <div className="text-sm text-[#64748b]">Windows Server, Linux, Active Directory, VMware, GLPI, VLAN, VPN, pfSense, Fortigate, Wireshark.</div>
               </div>
-              <div className="bg-[#161d18] border border-[#3c4a41] p-3 rounded space-y-1.5">
-                <div className="text-[#5de6ff] font-bold">Cybersécurité &amp; Développement</div>
-                <div className="text-[#bbcabe] text-[11px] leading-relaxed">
-                  SIEM, ELK, Snort, EBIOS RM, ISO 27001, OWASP, SonarQube, Python, Bash, PowerShell, Docker, CI/CD.
-                </div>
+              <div className="bg-[#f8fafc] border border-[#e2e8f0] p-3 rounded-lg">
+                <div className="text-sm font-medium text-[#0f172a] mb-1">Cybersécurité & Dev</div>
+                <div className="text-sm text-[#64748b]">SIEM, ELK, Snort, EBIOS RM, ISO 27001, OWASP, Python, Bash, Docker, CI/CD.</div>
               </div>
             </div>
           </div>
 
-          {/* Projects & Experiences */}
           <div className="space-y-3">
-            <h2 className="font-mono text-xs font-bold text-[#61f9b1] border-b border-[#3c4a41]/50 pb-1 uppercase tracking-wider">
-                04. {t.modal.projects}
-            </h2>
-            <div className="space-y-3">
+            <h2 className="text-xs font-semibold text-[#0d9488] uppercase tracking-wider">{t.modal.projects}</h2>
+            <div className="space-y-2">
               {projects.map((proj) => (
-                <div key={proj.id} className="bg-[#161d18] border border-[#3c4a41] p-3 rounded space-y-1">
-                  <div className="flex justify-between items-center">
-                    <span className="font-mono text-xs font-bold text-[#dce5dc]">{proj.title}</span>
-                    <span className="font-mono text-[10px] text-[#859489]">{proj.date}</span>
+                <div key={proj.id} className="bg-[#f8fafc] border border-[#e2e8f0] p-3 rounded-lg">
+                  <div className="flex justify-between items-center mb-1">
+                    <span className="text-sm font-medium text-[#0f172a]">{proj.title}</span>
+                    <span className="text-xs text-[#94a3b8]">{proj.date}</span>
                   </div>
-                  <p className="font-body text-xs text-[#bbcabe]">{proj.summary}</p>
+                  <p className="text-sm text-[#64748b]">{proj.summary}</p>
                 </div>
               ))}
             </div>

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Project } from '../types';
-import { FolderOpen, ArrowRight, ExternalLink, ShieldCheck, Activity, Terminal } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { getLocalizedProjects, useLanguage } from '../i18n';
 
 interface ProjectsSectionProps {
@@ -17,124 +17,92 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
     return project.category === filter;
   });
 
-  return (
-    <section className="flex flex-col gap-8 pt-8" id="projets">
-      {/* Section Header & Filters */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#3c4a41] pb-4">
-        <div className="flex items-center gap-3">
-          <span className="font-mono text-sm text-[#61f9b1] font-bold">03.</span>
-          <h2 className="font-headline text-2xl md:text-3xl font-bold text-[#dce5dc]">
-            {t.sections.projects}
-          </h2>
-        </div>
+  const filters = [
+    { id: 'all', label: t.projects.all },
+    { id: 'siem', label: 'SIEM & SOC' },
+    { id: 'governance', label: t.projects.governance },
+    { id: 'network', label: t.projects.network },
+    { id: 'devsecops', label: 'DevSecOps' },
+    { id: 'web', label: 'Web' },
+    { id: 'data', label: 'Data & BI' },
+    { id: 'dev', label: 'Dev & Jeux' },
+    { id: 'infra', label: 'Infra & DevOps' },
+    { id: 'security', label: t.projects.security || 'Cybersécurité' }
+  ];
 
-        {/* Filter Pills */}
-        <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-          {[
-            { id: 'all', label: t.projects.all },
-            { id: 'siem', label: 'SIEM & SOC' },
-            { id: 'governance', label: t.projects.governance },
-            { id: 'network', label: t.projects.network },
-            { id: 'devsecops', label: 'DevSecOps' },
-            { id: 'web', label: 'Web' },
-            { id: 'data', label: 'Data & BI' },
-            { id: 'dev', label: 'Dev & Jeux' },
-            { id: 'infra', label: 'Infra & DevOps' },
-            { id: 'security', label: t.projects.security || 'Cybersécurité' }
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setFilter(tab.id as any)}
-              className={`px-3 py-1.5 rounded transition-all cursor-pointer ${
-                filter === tab.id
-                  ? 'bg-[#61f9b1] text-[#003822] font-bold shadow'
-                  : 'bg-[#1a211c] text-[#bbcabe] hover:text-[#61f9b1] border border-[#3c4a41]'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
+  return (
+    <section className="flex flex-col gap-8" id="projets">
+      <div className="space-y-1">
+        <p className="text-sm font-medium text-[#0d9488]">{t.sections.projects}</p>
+        <h2 className="font-headline text-3xl md:text-4xl font-bold text-[#0f172a] tracking-tight">
+          Projets
+        </h2>
       </div>
 
-      {/* Projects Grid */}
+      <div className="flex flex-wrap gap-2">
+        {filters.map((tab) => (
+          <button
+            key={tab.id}
+            onClick={() => setFilter(tab.id)}
+            className={`text-sm px-3 py-1.5 rounded-lg transition-colors cursor-pointer font-medium ${
+              filter === tab.id
+                ? 'bg-[#0f172a] text-white'
+                : 'text-[#64748b] hover:bg-[#f1f5f9] border border-[#e2e8f0]'
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {filteredProjects.map((project) => (
           <article
             key={project.id}
             onClick={() => onSelectProject(project)}
-            className="bg-[#0e1510] border border-[#3c4a41] rounded overflow-hidden group hover:border-[#5de6ff] transition-all duration-300 flex flex-col cursor-pointer shadow-xl hover:shadow-2xl relative"
+            className="group border border-[#e2e8f0] rounded-xl overflow-hidden hover:border-[#cbd5e1] hover:shadow-md transition-all cursor-pointer bg-white"
           >
-            {/* Project Image Banner */}
-            <div className="h-44 sm:h-52 w-full relative border-b border-[#3c4a41] overflow-hidden bg-[#09100b]">
+            <div className="h-48 w-full overflow-hidden bg-[#f1f5f9]">
               <img
                 src={project.imageUrl}
                 alt={project.imageAlt}
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover opacity-60 group-hover:opacity-90 group-hover:scale-105 transition-all duration-500 mix-blend-screen"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0e1510] via-transparent to-transparent pointer-events-none" />
-
-              {/* Code Identifier Badge */}
-              <div className="absolute bottom-3 left-3 flex items-center gap-2">
-                <span className="px-2.5 py-1 bg-[#09100b]/90 border border-[#3c4a41] font-mono text-[10px] text-[#5de6ff] rounded backdrop-blur-sm font-bold tracking-wider">
-                  {project.code}
-                </span>
-                <span className="px-2 py-1 bg-[#1a211c]/90 border border-[#3c4a41] font-mono text-[10px] text-[#61f9b1] rounded">
-                  {project.categoryLabel}
-                </span>
-              </div>
-
-              {/* Metric Tag */}
-              {project.metrics && project.metrics[0] && (
-                <div className="absolute top-3 right-3 px-2 py-1 bg-[#09100b]/90 border border-[#3c4a41] font-mono text-[10px] text-[#ffd8b6] rounded flex items-center gap-1">
-                  <Activity className="w-3 h-3 text-[#61f9b1]" />
-                  <span>{project.metrics[0].value}</span>
-                </div>
-              )}
             </div>
 
-            {/* Content Body */}
-            <div className="p-5 flex-1 flex flex-col justify-between gap-4">
-              <div className="space-y-2">
-                <h3 className="font-headline text-lg sm:text-xl font-bold text-[#dce5dc] group-hover:text-[#5de6ff] transition-colors leading-snug">
-                  {project.title}
-                </h3>
-                <p className="font-body text-sm text-[#bbcabe] leading-relaxed line-clamp-2">
-                  {project.summary}
-                </p>
+            <div className="p-5 flex flex-col gap-3">
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-medium text-[#0d9488] bg-[#f0fdfa] px-2 py-0.5 rounded-md border border-[#ccfbf1]">
+                  {project.categoryLabel}
+                </span>
+                <span className="text-xs text-[#94a3b8]">{project.date}</span>
               </div>
 
-              {/* Tech Tags */}
-              <div className="flex flex-wrap gap-1.5 pt-1">
+              <h3 className="font-headline text-lg font-bold text-[#0f172a] group-hover:text-[#0d9488] transition-colors leading-snug">
+                {project.title}
+              </h3>
+
+              <p className="text-sm text-[#64748b] leading-relaxed line-clamp-2">
+                {project.summary}
+              </p>
+
+              <div className="flex flex-wrap gap-1.5">
                 {project.tags.slice(0, 4).map((tag, idx) => (
-                  <span
-                    key={idx}
-                    className="font-mono text-[10px] px-2 py-0.5 bg-[#161d18] border border-[#3c4a41] text-[#859489] group-hover:border-[#3c4a41]/80 rounded"
-                  >
+                  <span key={idx} className="text-xs text-[#64748b] bg-[#f1f5f9] px-2 py-0.5 rounded-md">
                     {tag}
                   </span>
                 ))}
                 {project.tags.length > 4 && (
-                  <span className="font-mono text-[10px] px-1.5 py-0.5 text-[#859489]">
-                    +{project.tags.length - 4}
-                  </span>
+                  <span className="text-xs text-[#94a3b8]">+{project.tags.length - 4}</span>
                 )}
               </div>
 
-              {/* Bottom Actions */}
-              <div className="flex items-center justify-between pt-3 border-t border-[#3c4a41]/50 mt-auto">
-                <span className="font-mono text-[11px] text-[#859489]">
-                  {project.date}
+              <div className="flex items-center justify-end pt-2 border-t border-[#f1f5f9]">
+                <span className="text-sm font-medium text-[#0d9488] flex items-center gap-1.5 group-hover:gap-2.5 transition-all">
+                  {t.projects.details}
+                  <ArrowRight className="w-4 h-4" />
                 </span>
-
-                <button
-                  type="button"
-                  className="font-mono text-xs text-[#61f9b1] group-hover:text-[#5de6ff] flex items-center gap-1.5 font-bold hover:underline"
-                >
-                  <span>{t.projects.details}</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                </button>
               </div>
             </div>
           </article>

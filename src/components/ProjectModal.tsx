@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Project } from '../types';
-import { X, Copy, Check, ExternalLink, Github, Shield, Terminal, Activity, Layers } from 'lucide-react';
+import { X, Copy, Check, ArrowRight, Terminal } from 'lucide-react';
 import { useLanguage } from '../i18n';
 
 interface ProjectModalProps {
@@ -23,131 +23,77 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="bg-[#09100b] border border-[#3c4a41] rounded w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-        {/* Modal Top Header */}
-        <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#3c4a41] bg-[#161d18]">
-          <div className="flex items-center gap-2.5">
-            <span className="font-mono text-xs font-bold text-[#5de6ff] bg-[#09100b] border border-[#3c4a41] px-2 py-0.5 rounded">
-              {project.code}
-            </span>
-            <span className="font-mono text-xs text-[#dce5dc] font-semibold">
-              {project.categoryLabel}
-            </span>
-          </div>
-
-          <button
-            onClick={onClose}
-            className="p-1 text-[#859489] hover:text-[#ff5555] rounded transition-colors cursor-pointer"
-          >
-            <X className="w-5 h-5" />
-          </button>
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" onClick={onClose}>
+      <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" />
+      <div
+        className="relative bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="h-56 w-full overflow-hidden rounded-t-2xl bg-[#f1f5f9]">
+          <img src={project.imageUrl} alt={project.imageAlt} referrerPolicy="no-referrer" className="w-full h-full object-cover" />
         </div>
 
-        {/* Scrollable Content */}
-        <div className="flex-1 overflow-y-auto p-5 md:p-6 space-y-6">
-          {/* Banner with image and title */}
-          <div className="space-y-3">
-            <div className="h-44 w-full rounded overflow-hidden relative border border-[#3c4a41] bg-[#09100b]">
-              <img
-                src={project.imageUrl}
-                alt={project.imageAlt}
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover opacity-75 mix-blend-screen"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#09100b] via-transparent to-transparent pointer-events-none" />
-              <div className="absolute bottom-3 left-3 font-mono text-xs text-[#61f9b1] bg-[#09100b]/90 px-2.5 py-1 rounded border border-[#3c4a41]">
-                {t.projects.execution} {project.date}
-              </div>
-            </div>
+        <button onClick={onClose} className="absolute top-4 right-4 p-2 bg-white/90 backdrop-blur rounded-full shadow hover:bg-white transition-colors">
+          <X className="w-4 h-4 text-[#475569]" />
+        </button>
 
-            <h2 className="font-headline text-2xl md:text-3xl font-bold text-[#dce5dc]">
-              {project.title}
-            </h2>
-            <p className="font-body text-sm text-[#bbcabe] leading-relaxed">
-              {project.description}
-            </p>
+        <div className="p-6 space-y-5">
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-medium text-[#0d9488] bg-[#f0fdfa] px-2.5 py-1 rounded-md border border-[#ccfbf1]">{project.categoryLabel}</span>
+            <span className="text-xs text-[#94a3b8]">{project.date}</span>
           </div>
 
-          {/* Metrics Grid */}
+          <h2 className="font-headline text-2xl font-bold text-[#0f172a]">{project.title}</h2>
+          <p className="text-[#475569] leading-relaxed">{project.description}</p>
+
           {project.metrics && (
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              {project.metrics.map((m, idx) => (
-                <div key={idx} className="bg-[#161d18] border border-[#3c4a41] p-3 rounded flex flex-col">
-                  <span className="font-mono text-[10px] text-[#859489] uppercase">{m.label}</span>
-                  <span className="font-mono text-lg font-bold text-[#61f9b1] mt-0.5">{m.value}</span>
+            <div className="grid grid-cols-3 gap-3">
+              {project.metrics.map((m, i) => (
+                <div key={i} className="text-center p-3 bg-[#f8fafc] rounded-lg border border-[#e2e8f0]">
+                  <div className="text-sm font-bold text-[#0f172a]">{m.value}</div>
+                  <div className="text-xs text-[#94a3b8] mt-0.5">{m.label}</div>
                 </div>
               ))}
             </div>
           )}
 
-          {/* Architecture & Mode Opératoire */}
-          <div className="space-y-3">
-            <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#5de6ff] border-b border-[#3c4a41]/40 pb-2">
-              <Layers className="w-4 h-4" />
-              <span>{t.projects.architecture}</span>
+          {project.architecture && (
+            <div className="space-y-2">
+              <h3 className="font-medium text-sm text-[#0f172a]">{t.projects.architecture}</h3>
+              <ul className="space-y-1.5">
+                {project.architecture.map((step, i) => (
+                  <li key={i} className="flex items-start gap-2 text-sm text-[#475569]">
+                    <ArrowRight className="w-3.5 h-3.5 text-[#0d9488] shrink-0 mt-0.5" />
+                    {step}
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="space-y-2">
-              {project.architecture.map((step, idx) => (
-                <li key={idx} className="flex items-start gap-2.5 font-body text-xs text-[#bbcabe]">
-                  <span className="font-mono text-[10px] text-[#61f9b1] bg-[#1a211c] px-1.5 py-0.5 rounded border border-[#3c4a41] shrink-0 mt-0.5">
-                    0{idx + 1}
-                  </span>
-                  <span>{step}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          )}
 
-          {/* Detection Rule / Code Block (Sigma, YARA, KQL) */}
           {project.detectionRule && (
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#61f9b1]">
-                  <Terminal className="w-4 h-4" />
-                  <span>{t.projects.detection} ({project.detectionRule.type}) : {project.detectionRule.title}</span>
+                <div className="flex items-center gap-2 text-sm font-medium text-[#0f172a]">
+                  <Terminal className="w-4 h-4 text-[#6366f1]" />
+                  <span>{t.projects.detection} ({project.detectionRule.type})</span>
                 </div>
-
-                <button
-                  onClick={handleCopyRule}
-                  className="font-mono text-[11px] text-[#5de6ff] hover:text-[#61f9b1] flex items-center gap-1 cursor-pointer"
-                >
+                <button onClick={handleCopyRule} className="text-xs text-[#0d9488] hover:text-[#0f766e] flex items-center gap-1 cursor-pointer">
                   {copiedRule ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copiedRule ? t.projects.copied : t.projects.copyRule}</span>
                 </button>
               </div>
-
-              <pre className="p-3.5 bg-[#09100b] border border-[#3c4a41] rounded font-mono text-[11px] text-[#bbcabe] overflow-x-auto leading-relaxed">
+              <pre className="p-3.5 bg-[#0f172a] text-[#e2e8f0] rounded-lg font-mono text-xs overflow-x-auto leading-relaxed">
                 {project.detectionRule.code}
               </pre>
             </div>
           )}
 
-          {/* Tags */}
-          <div className="flex flex-wrap gap-2 pt-2 border-t border-[#3c4a41]/40">
-            {project.tags.map((tag, idx) => (
-              <span
-                key={idx}
-                className="font-mono text-[10px] px-2.5 py-1 bg-[#161d18] border border-[#3c4a41] text-[#859489] rounded"
-              >
-                #{tag}
-              </span>
+          <div className="flex flex-wrap gap-2 pt-2 border-t border-[#f1f5f9]">
+            {project.tags.map((tag, i) => (
+              <span key={i} className="text-xs font-medium text-[#475569] bg-[#f1f5f9] px-2.5 py-1 rounded-md border border-[#e2e8f0]">{tag}</span>
             ))}
           </div>
-        </div>
-
-        {/* Modal Footer */}
-        <div className="px-5 py-3 bg-[#161d18] border-t border-[#3c4a41] flex items-center justify-between">
-          <span className="font-mono text-[10px] text-[#859489]">
-            PROJET_ID: {project.id} // SEC_CLASSIFIED
-          </span>
-
-          <button
-            onClick={onClose}
-            className="font-mono text-xs px-4 py-1.5 bg-[#61f9b1] text-[#003822] font-bold rounded hover:bg-[#65fdb5] transition-colors cursor-pointer"
-          >
-            {t.projects.inspector}
-          </button>
         </div>
       </div>
     </div>
