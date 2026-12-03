@@ -19,6 +19,7 @@ Portfolio technique d'Analyste SOC (Security Operations Center) et Spécialiste 
 Avant de commencer, vérifiez que vous avez installé :
 - **Node.js** (version 18.x ou supérieure recommandée)
 - **npm** (inclus avec Node.js) ou **pnpm** / **yarn**
+- **Docker** et **Docker Compose** (optionnel, pour le déploiement conteneurisé)
 
 ---
 
@@ -85,6 +86,38 @@ L'application sera accessible sur **http://localhost:3000** (ou sur le port indi
         ├── ProjectModal.tsx    # Inspecteur de projet & visualiseur de règles Sigma/YARA
         ├── CVModal.tsx         # Modal interactif de visualisation & impression du CV
         └── Footer.tsx          # Pied de page avec horodatage UTC
+```
+
+---
+
+## Déploiement avec Docker
+
+Le projet inclut une configuration Docker prête à l'emploi avec un build multi-stage (Node 20 Alpine → Nginx Alpine).
+
+### Lancer avec Docker Compose
+
+```bash
+docker compose up --build -d
+```
+
+L'application sera accessible sur **http://localhost:8080**.
+
+### Commandes Docker utiles
+
+| Commande | Description |
+| :--- | :--- |
+| `docker compose up --build -d` | Build et lance le conteneur en arrière-plan |
+| `docker compose down` | Arrête et supprime le conteneur |
+| `docker compose logs -f` | Affiche les logs en temps réel |
+| `docker compose restart` | Redémarre le conteneur |
+
+### Architecture Docker
+
+```text
+Dockerfile          # Build multi-stage : Node 20 (build) → Nginx Alpine (serve)
+docker-compose.yml  # Orchestration : port 8080:80, restart unless-stopped
+nginx.conf          # SPA routing, gzip, cache assets (1 an) et SVG projets (7 jours)
+.dockerignore       # Exclut node_modules, dist, .git, .env
 ```
 
 ---
