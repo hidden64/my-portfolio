@@ -2,7 +2,7 @@ export interface Project {
   id: string;
   code: string;
   title: string;
-  category: 'siem' | 'governance' | 'network' | 'devsecops';
+  category: 'siem' | 'governance' | 'network' | 'devsecops' | 'web' | 'data' | 'dev' | 'infra' | 'security';
   categoryLabel: string;
   date: string;
   summary: string;

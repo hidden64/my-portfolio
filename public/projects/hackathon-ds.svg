@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400">
+  <rect width="800" height="400" fill="#0a1a0f"/>
+  <rect x="40" y="40" width="720" height="320" rx="8" fill="#0e1510" stroke="#3c4a41"/>
+  <text x="400" y="75" text-anchor="middle" fill="#61f9b1" font-family="monospace" font-size="16" font-weight="bold">Hackathon Data Science</text>
+  <text x="400" y="95" text-anchor="middle" fill="#859489" font-family="monospace" font-size="10">Transport Prediction / ML</text>
+  <rect x="80" y="115" width="300" height="170" rx="6" fill="#141e17" stroke="#3c4a41"/>
+  <text x="100" y="140" fill="#5de6ff" font-family="monospace" font-size="11">model.predict(X_test)</text>
+  <text x="100" y="165" fill="#bbcabe" font-family="monospace" font-size="10">Accuracy: 0.847</text>
+  <text x="100" y="185" fill="#bbcabe" font-family="monospace" font-size="10">F1-Score: 0.832</text>
+  <text x="100" y="215" fill="#61f9b1" font-family="monospace" font-size="10">[[312  28]</text>
+  <text x="100" y="233" fill="#61f9b1" font-family="monospace" font-size="10"> [ 41 219]]</text>
+  <rect x="420" y="115" width="300" height="170" rx="6" fill="#141e17" stroke="#3c4a41"/>
+  <text x="440" y="140" fill="#ffd8b6" font-family="monospace" font-size="11">Feature Importance</text>
+  <rect x="440" y="155" width="200" height="10" rx="2" fill="#61f9b1" opacity="0.7"/><text x="650" y="165" fill="#859489" font-family="monospace" font-size="9">heure</text>
+  <rect x="440" y="175" width="160" height="10" rx="2" fill="#61f9b1" opacity="0.6"/><text x="610" y="185" fill="#859489" font-family="monospace" font-size="9">jour</text>
+  <rect x="440" y="195" width="140" height="10" rx="2" fill="#5de6ff" opacity="0.5"/><text x="590" y="205" fill="#859489" font-family="monospace" font-size="9">ligne</text>
+  <rect x="440" y="215" width="100" height="10" rx="2" fill="#5de6ff" opacity="0.4"/><text x="550" y="225" fill="#859489" font-family="monospace" font-size="9">meteo</text>
+  <text x="400" y="335" text-anchor="middle" fill="#859489" font-family="monospace" font-size="10">Python / Jupyter / Pandas / Scikit-learn</text>
+</svg>

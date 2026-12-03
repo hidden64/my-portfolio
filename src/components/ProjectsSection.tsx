@@ -10,7 +10,7 @@ interface ProjectsSectionProps {
 export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProject }) => {
   const { language, t } = useLanguage();
   const projects = getLocalizedProjects(language);
-  const [filter, setFilter] = useState<'all' | 'siem' | 'governance' | 'network' | 'devsecops'>('all');
+  const [filter, setFilter] = useState<string>('all');
 
   const filteredProjects = projects.filter((project) => {
     if (filter === 'all') return true;
@@ -35,7 +35,12 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
             { id: 'siem', label: 'SIEM & SOC' },
             { id: 'governance', label: t.projects.governance },
             { id: 'network', label: t.projects.network },
-            { id: 'devsecops', label: 'DevSecOps' }
+            { id: 'devsecops', label: 'DevSecOps' },
+            { id: 'web', label: 'Web' },
+            { id: 'data', label: 'Data & BI' },
+            { id: 'dev', label: 'Dev & Jeux' },
+            { id: 'infra', label: 'Infra & DevOps' },
+            { id: 'security', label: t.projects.security || 'Cybersécurité' }
           ].map((tab) => (
             <button
               key={tab.id}
