@@ -122,6 +122,24 @@ nginx.conf          # SPA routing, gzip, cache assets (1 an) et SVG projets (7 j
 
 ---
 
+## CI/CD
+
+Le projet utilise **GitHub Actions** avec deux pipelines :
+
+| Workflow | Déclencheur | Actions |
+| :--- | :--- | :--- |
+| **CI** (`ci.yml`) | Push & PR sur `main` | Type check TypeScript, build Vite, upload artifact |
+| **CD** (`cd.yml`) | Push sur `main` | Build & push image Docker sur GitHub Container Registry (`ghcr.io`) |
+
+L'image Docker est taguée avec le SHA du commit et `latest` à chaque push sur `main`.
+
+```bash
+# Pull l'image depuis GHCR
+docker pull ghcr.io/hidden64/my-portfolio:latest
+```
+
+---
+
 ## Personnalisation
 
 Toutes les données du profil (nom, email, certifications, projets, règles de détection, liens sociaux) sont centralisées dans :
